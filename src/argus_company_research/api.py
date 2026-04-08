@@ -23,3 +23,5 @@ def search(q: str = Query(..., description="Company name or SIREN number")):
 @app.get("/api/v1/company/{siren}", response_model=ResultContract)
 def get_company(siren: str):
     return lookup_siren(siren)
+
+
