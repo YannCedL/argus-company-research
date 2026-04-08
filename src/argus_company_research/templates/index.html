@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARGUS — Intelligence Entreprises</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(18, 26, 43, 0.75);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent-color: #3b82f6;
+            --accent-hover: #2563eb;
+            --text-color: #f3f4f6;
+            --text-muted: #9ca3af;
+            --success-color: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            background-image: radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
+                              radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .logo-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto 2.5rem auto;
+            width: 100%;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 0.75rem;
+            background: var(--card-bg);
+            padding: 0.5rem;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-color);
+            font-size: 1rem;
+            padding: 0.75rem 1rem;
+        }
+
+        .search-box button {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .search-box button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            backdrop-filter: blur(12px);
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .info-value {
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-align: right;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success-color);
+        }
+
+        .evidence-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .evidence-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.85rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .evidence-subject {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .evidence-source {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .loader {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-icon">A</div>
+            <div>
+                <div class="logo-title">ARGUS</div>
+                <div class="logo-subtitle">Moteur Intelligence Entreprises (OSINT)</div>
+            </div>
+        </div>
+        <div class="badge">V1.0.0 — CONNECTÉ SIRENE</div>
+    </header>
+
+    <div class="search-container">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Entrez un nom d'entreprise ou numéro SIREN (ex: Airbus, Total, 383474814)..." value="Airbus">
+            <button onclick="chercherBoite()">Rechercher</button>
+        </div>
+    </div>
+
+    <div id="loader" class="loader">Recherche dans les registres légaux en cours...</div>
+
+    <div class="result-grid" id="resultGrid">
+        <div class="card">
+            <div class="card-title">
+                Profil Réglementaire
+                <span class="badge" id="statusBadge">ACTIF</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Raison Sociale</span>
+                <span class="info-value" id="compName">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Numéro SIREN</span>
+                <span class="info-value" id="compSiren">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">SIRET Siège</span>
+                <span class="info-value" id="compSiret">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Adresse du Siège</span>
+                <span class="info-value" id="compAddress">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Activité NAF / APE</span>
+                <span class="info-value" id="compNaf">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Forme Juridique</span>
+                <span class="info-value" id="compForme">-</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Date de Création</span>
+                <span class="info-value" id="compDate">-</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Preuves et Provenance</div>
+            <div class="evidence-list" id="evidenceList">
+                <div class="evidence-item">
+                    <div class="evidence-subject">Recherche initiale requise</div>
+                    <div class="evidence-source">Lancer une recherche ci-dessus</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function chercherBoite() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) return;
+
+            document.getElementById('loader').style.display = 'block';
+            
+            try {
+                const response = await fetch(`/api/v1/search?q=${encodeURIComponent(query)}`);
+                const contract = await response.json();
+                
+                document.getElementById('loader').style.display = 'none';
+
+                const r = contract.result;
+                document.getElementById('compName').textContent = r.name || '-';
+                document.getElementById('compSiren').textContent = r.siren || '-';
+                document.getElementById('compSiret').textContent = r.siret_siege || '-';
+                document.getElementById('compAddress').textContent = r.address || '-';
+                document.getElementById('compNaf').textContent = r.code_naf || '-';
+                document.getElementById('compForme').textContent = r.forme_juridique || '-';
+                document.getElementById('compDate').textContent = r.registration_date || '-';
+                document.getElementById('statusBadge').textContent = (r.status || 'ACTIF').toUpperCase();
+
+                // rendu des preuves
+                const evList = document.getElementById('evidenceList');
+                evList.innerHTML = '';
+                
+                (contract.evidence || []).forEach(ev => {
+                    const item = document.createElement('div');
+                    item.className = 'evidence-item';
+                    item.innerHTML = `
+                        <div class="evidence-subject">${ev.predicate.toUpperCase()}: ${ev.value}</div>
+                        <div class="evidence-source">Source: ${ev.source} | Confiance: ${ev.confidence * 100}%</div>
+                    `;
+                    evList.appendChild(item);
+                });
+
+            } catch (err) {
+                document.getElementById('loader').style.display = 'none';
+                alert('Erreur lors de la recherche entreprise.');
+            }
+        }
+
+        // Lancer la recherche au chargement
+        window.onload = chercherBoite;
+    </script>
+</body>
+</html>
