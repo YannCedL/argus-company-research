@@ -1,0 +1,12 @@
+README.md
+pyproject.toml
+src/argus_company_research/__init__.py
+src/argus_company_research/api.py
+src/argus_company_research/client.py
+src/argus_company_research/models.py
+src/argus_company_research.egg-info/PKG-INFO
+src/argus_company_research.egg-info/SOURCES.txt
+src/argus_company_research.egg-info/dependency_links.txt
+src/argus_company_research.egg-info/requires.txt
+src/argus_company_research.egg-info/top_level.txt
+tests/test_search.py
