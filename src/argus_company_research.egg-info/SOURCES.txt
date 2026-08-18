@@ -9,4 +9,5 @@ src/argus_company_research.egg-info/SOURCES.txt
 src/argus_company_research.egg-info/dependency_links.txt
 src/argus_company_research.egg-info/requires.txt
 src/argus_company_research.egg-info/top_level.txt
+tests/test_client.py
 tests/test_search.py
